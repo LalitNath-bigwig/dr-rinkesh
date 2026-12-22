@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #10272b;
+  --color-ink-soft: #4a5d5f;
+  --color-pine: #145a4a;
+  --color-pine-deep: #0d4034;
+  --color-mint: #d8ebe1;
+  --color-mist: #eaf0ec;
+  --color-paper: #f7f9f7;
+  --color-marigold: #e9a23b;
+  --color-marigold-soft: #fbeed6;
+
+  --font-display: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-blob: 2rem;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Press feedback for buttons: colour on hover, a small scale on press. */
+@utility press {
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease, scale 150ms var(--ease-out);
+  &:active { scale: 0.98; }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ink ring on light surfaces, marigold ring on dark ones (.on-dark), so the
+   focus ring always clears 3:1 against what sits behind it. */
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-marigold);
+}
+
+/* One orchestrated load sequence for the hero only. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.6s var(--ease-out) both; }
+.rise-1 { animation-delay: 0.05s; }
+.rise-2 { animation-delay: 0.15s; }
+.rise-3 { animation-delay: 0.25s; }
+.rise-4 { animation-delay: 0.4s; }
+.rise-5 { animation-delay: 0.55s; }
+
+/* Organ map */
+.organ { cursor: pointer; transition: fill 0.2s ease, stroke 0.2s ease; }
+.organ:focus { outline: none; }
+.organ:focus-visible .organ-shape { stroke: var(--color-ink); stroke-width: 4; }
+
+/* The ultrasound rings follow the selected organ. */
+.sweep { transition: transform 400ms var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
+  .press:active { scale: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
